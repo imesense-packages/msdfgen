@@ -12,6 +12,7 @@ option(MSDFGEN_DISABLE_SVG "Disable SVG support" OFF)
 option(MSDFGEN_DISABLE_PNG "Disable PNG support" OFF)
 option(MSDFGEN_INSTALL "Generate installation target" OFF)
 option(MSDFGEN_DYNAMIC_RUNTIME "Link dynamic runtime library instead of static" OFF)
+option(MSDFGEN_GROUP_CMAKE_FOLDERS "Move CMake projects (ALL_BUILD, ZERO_CHECK, etc) into meta folder" ON)
 option(BUILD_SHARED_LIBS "Generate dynamic library files instead of static" OFF)
 
 if(MSDFGEN_CORE_ONLY AND MSDFGEN_USE_VCPKG)
@@ -223,8 +224,10 @@ if(MSDFGEN_BUILD_STANDALONE)
 endif()
 
 # Hide ZERO_CHECK and ALL_BUILD targets
-set_property(GLOBAL PROPERTY USE_FOLDERS ON)
-set_property(GLOBAL PROPERTY PREDEFINED_TARGETS_FOLDER meta)
+if (MSDFGEN_GROUP_CMAKE_FOLDERS)
+    set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+    set_property(GLOBAL PROPERTY PREDEFINED_TARGETS_FOLDER meta)
+endif()
 
 # Installation
 if(MSDFGEN_INSTALL)
