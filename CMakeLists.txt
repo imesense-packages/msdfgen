@@ -81,9 +81,9 @@ else()
     set(MSDFGEN_MSVC_RUNTIME "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
 
-if(BUILD_SHARED_LIBS)
-    set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
-endif()
+#if(BUILD_SHARED_LIBS)
+#    set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+#endif()
 
 if(MAX_WARNING_LEVEL)
     if (MSVC)
